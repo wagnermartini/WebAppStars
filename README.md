@@ -60,6 +60,32 @@ Building the AppImage needs `libnss3-tools` (its tools are bundled) and the `.rp
 
 Documentation: [docs/architecture.md](docs/architecture.md), [docs/ad-blocking.md](docs/ad-blocking.md).
 
+## Client certificates and where your data is stored
+
+Some sites ask for a client certificate to log in. Here is exactly what WebAppStars does with it:
+
+- You pick a `.p12` or `.pfx` file in Settings and type its password. The file stays where it is. WebAppStars does not copy it, move it or change it.
+- The certificate and its private key are imported by the system's certificate tools (NSS) into your user certificate store, `~/.pki/nssdb`. This is the same store Chrome and Chromium use on Linux, and the only place the certificate and key are kept. WebAppStars keeps no second copy anywhere, and they are never included in a backup.
+- The password is never stored. For the few seconds of the import it is written to a temporary file that only you can read (in `$XDG_RUNTIME_DIR`, which is memory based on most systems, otherwise in the temporary folder), handed to the import tool and deleted right after.
+- WebAppStars only remembers which certificate you chose for each web app and site, as its public fingerprint, in `~/.config/WebAppStars/cert-choices.json`. No key material is in that file.
+- "Remove" in Settings deletes the certificate and its key from the store.
+
+The store that WebAppStars creates has no master password, which is the default of Chrome on Linux too: whoever can read your home folder can read the key, so use disk encryption and a good account password. A store you already protected with a master password has not been tested.
+
+WebAppStars has no password manager and never stores your site passwords. Where everything else lives:
+
+| What | Where |
+|---|---|
+| Certificates and keys | `~/.pki/nssdb` (the system store, not WebAppStars) |
+| Web app list, options and permissions | `~/.config/WebAppStars/apps.json` |
+| Logins (cookies and sessions) of each web app | `~/.config/WebAppStars/profiles/<web app>/` |
+| Global settings, block list choices, certificate choices | `~/.config/WebAppStars/` (`settings.json`, `blocklists.json`, `cert-choices.json`) |
+| Downloaded block lists | `~/.local/share/WebAppStars/filters/` |
+| Icons and menu entries | `~/.local/share/icons/` and `~/.local/share/applications/` |
+| What the app did (no passwords, no file names, no full addresses) | `~/.local/state/WebAppStars/audit.jsonl` |
+
+Removing a web app deletes its login data, icon and menu entry. A backup (Settings) holds the web app list, icons, options and settings, and no logins or keys.
+
 ## Security and responsible use
 
 No telemetry, no auto updater, no code injected into pages. See [docs/security-model.md](docs/security-model.md) for what the app does on the network, how web apps are isolated, what is stored where and the known limits, and [SECURITY.md](SECURITY.md) to report a vulnerability. WebAppStars is a personal desktop tool: please do not use it to deceive, track or spy on people, or to spread malware. Only download it from the releases of this repository and check the checksums.

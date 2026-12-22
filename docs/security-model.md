@@ -37,7 +37,7 @@ The app does not evaluate downloaded or user supplied code, and it does not inje
 ## Your data
 
 - Settings, web app list and block list choices live in `~/.config/WebAppStars`, sessions in `~/.config/WebAppStars/profiles/<web app>`, icons and menu entries in the usual XDG folders.
-- Client certificates are imported into your user certificate store (`~/.pki/nssdb`, shared with Chromium). Their private keys never leave it and are never written to a backup.
+- Client certificates are imported by the NSS tools into your user certificate store (`~/.pki/nssdb`, shared with Chromium). The `.p12` file you pick is only read, never copied or changed. The certificate and its key live only in that store; WebAppStars keeps no second copy and never writes them to a backup. The import password is held only in a private temporary file (mode 0600, in `$XDG_RUNTIME_DIR` or the temporary folder) for the duration of the import and deleted right after. The store WebAppStars creates has no master password, like Chrome's default on Linux, so disk encryption matters.
 - The audit log (`~/.local/state/WebAppStars/audit.jsonl`) records what the app did (launch, permission decisions, downloads, imports) with the outcome. It never records passwords, tokens, file names or full addresses.
 - A backup holds web app names, addresses, icons and options, block list choices and interface settings. It holds no logins and no keys. It is a plain JSON file readable by you only (mode 0600).
 

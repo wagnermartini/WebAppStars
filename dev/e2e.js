@@ -37,6 +37,10 @@ app.on("browser-window-created", (_e, win) => {
     await shot("settings");
     await js(`document.getElementById("dlFolder").scrollIntoView()`); await sleep(300); await shot("settings-downloads");
     await js(`window.scrollTo(0, 99999)`); await sleep(300); await shot("settings-bottom");
+    await js(`document.getElementById("lang").value="de"; document.getElementById("lang").dispatchEvent(new Event("change"))`); await sleep(600);
+    await js(`window.scrollTo(0, 0)`); await sleep(200); await shot("settings-de");
+    await js(`document.getElementById("settingsBack").click(); document.getElementById("add").click()`); await sleep(500); await shot("form-de");
+    await js(`document.getElementById("cancel").click(); document.getElementById("settings").click()`); await sleep(400);
     const formHasCert = await js(`!!document.getElementById("formView").querySelector(".certs")`);
     console.log("E2E form has no certificate section: " + !formHasCert);
     const h = process.env.HOME, d = process.env.XDG_DATA_HOME;

@@ -7,6 +7,7 @@ import * as desktop from "./desktop.js";
 import * as icons from "./icons.js";
 import { configDir } from "./paths.js";
 import { cleanSites } from "./navpolicy.js";
+import { CODES, LANGUAGES, fromLocale } from "./lang.js";
 import * as appops from "./appops.js";
 import * as backup from "./backup.js";
 import * as backupio from "./backupio.js";
@@ -37,7 +38,7 @@ function uniqueId(name: string): string {
 }
 
 function readStrings(lang: string): Record<string, string> {
-  const safe = lang === "pt-PT" ? "pt-PT" : "en";
+  const safe = CODES.includes(lang) ? lang : "en";
   return JSON.parse(fs.readFileSync(path.join(app.getAppPath(), "i18n", `${safe}.json`), "utf8"));
 }
 
@@ -129,7 +130,8 @@ export function registerIpc(): void {
   ipcMain.handle("apps:list", () => registry.list().map((a) => ({ ...a, permissions: perms.resolve(a.permissions) })));
   ipcMain.handle("perm:defaults", () => perms.DEFAULTS);
   ipcMain.handle("i18n:get", (_e, lang: string) => readStrings(String(lang)));
-  ipcMain.handle("i18n:system", () => (app.getLocale().toLowerCase().startsWith("pt") ? "pt-PT" : "en"));
+  ipcMain.handle("i18n:system", () => fromLocale(app.getLocale()));
+  ipcMain.handle("i18n:languages", () => LANGUAGES);
   ipcMain.handle("icon:of", (_e, id: string) => iconDataUrl(registry.get(String(id))?.icon));
   ipcMain.handle("icon:detect", (_e, url: string) => icons.detect(String(url)));
   ipcMain.handle("icon:pick", async () => {

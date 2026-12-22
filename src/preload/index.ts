@@ -29,5 +29,6 @@ contextBridge.exposeInMainWorld("wa", {
   pickFolder: () => ipcRenderer.invoke("settings:pickFolder"),
   spellLanguages: () => ipcRenderer.invoke("spell:languages"),
   strings: (lang: string) => ipcRenderer.invoke("i18n:get", lang),
+  languages: () => ipcRenderer.invoke("i18n:languages"),
   systemLang: () => ipcRenderer.invoke("i18n:system")
 });

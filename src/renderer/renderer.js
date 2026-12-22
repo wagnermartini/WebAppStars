@@ -37,6 +37,7 @@ async function loadLang(lang) {
   document.documentElement.lang = lang;
   applyStrings();
   await renderList();
+  if (!$("settingsView").hidden) showSettings(); // redraw the parts of Settings built from code, in the new language
 }
 
 async function renderList() {
@@ -290,5 +291,6 @@ $("bg").oninput = (e) => { setPref("bg", e.target.value); applyTheme(); };
 
 (async () => {
   applyTheme();
+  for (const l of await wa.languages()) { const o = document.createElement("option"); o.value = l.code; o.textContent = l.label; $("lang").append(o); }
   await loadLang(pref("lang", await wa.systemLang()));
 })();

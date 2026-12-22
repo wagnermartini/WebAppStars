@@ -19,6 +19,7 @@ import * as bl from "../src/main/blocklists.js";
 import * as backup from "../src/main/backup.js";
 import * as setts from "../src/main/settings.js";
 import * as dl from "../src/main/downloads.js";
+import * as lang from "../src/main/lang.js";
 import * as det from "../src/main/icons-detect.js";
 
 // Isolate all XDG directories (paths are read lazily, so this is safe after the imports).
@@ -209,9 +210,26 @@ const tests: Array<[string, () => void | Promise<void>]> = [
     const out = "certutil: Checking token \"NSS Certificate DB\" in slot \"NSS User Private Key and Certificate Services\"\n< 0> rsa      3b2f9a77c1d4e5f60718293a4b5c6d7e8f901234   My Company Cert\n< 1> rsa      aabbccddeeff00112233445566778899aabbccdd   Other, Name (ID 1)\n";
     assert.deepEqual(certstore.parseKeys(out), ["My Company Cert", "Other, Name (ID 1)"]);
   }],
-  ["i18n files have the same keys", () => {
-    const load = (l: string) => Object.keys(JSON.parse(fs.readFileSync(path.join(process.cwd(), "i18n", l + ".json"), "utf8"))).sort();
-    assert.deepEqual(load("en"), load("pt-PT"));
+  ["every language file has exactly the same keys as English", () => {
+    const load = (l: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), "i18n", l + ".json"), "utf8")) as Record<string, string>;
+    const en = load("en");
+    for (const l of lang.CODES) {
+      const t = load(l);
+      assert.deepEqual(Object.keys(t).sort(), Object.keys(en).sort(), `keys differ in ${l}`);
+      for (const [k, v] of Object.entries(t)) assert.ok(typeof v === "string" && v.trim().length > 0, `${l}: empty text for ${k}`);
+    }
+    assert.equal(lang.CODES.length, fs.readdirSync(path.join(process.cwd(), "i18n")).filter((f) => f.endsWith(".json")).length); // no file without a menu entry
+  }],
+  ["system locales map to interface languages", () => {
+    assert.equal(lang.fromLocale("pt_BR"), "pt-BR");
+    assert.equal(lang.fromLocale("pt-PT"), "pt-PT");
+    assert.equal(lang.fromLocale("pt"), "pt-PT");
+    assert.equal(lang.fromLocale("de-AT"), "de");
+    assert.equal(lang.fromLocale("es_MX"), "es");
+    assert.equal(lang.fromLocale("fr"), "fr");
+    assert.equal(lang.fromLocale("it-IT"), "it");
+    assert.equal(lang.fromLocale("ja-JP"), "en");
+    assert.ok(lang.isSupported("pt-BR") && !lang.isSupported("xx"));
   }],
   ["audit log has rows and no secrets", () => {
     const f = path.join(process.env.XDG_STATE_HOME!, "WebAppStars", "audit.jsonl");

@@ -20,7 +20,7 @@ Designed and tested first on GNOME with Wayland.
 - Backup and restore of your web apps, icons, options and settings from Settings.
 - Optional ad and tracker blocking with downloadable block lists (Settings), see [docs/ad-blocking.md](docs/ad-blocking.md) for what it can and cannot do.
 - Browser keys: Alt+Left and Alt+Right, F5 or Ctrl+R, Ctrl+Plus, Ctrl+Minus, Ctrl+0, F11; right click menu.
-- Remembers window size and maximized state. English and Portuguese (pt-PT), light, dark and custom themes.
+- Remembers window size and maximized state. Light, dark and custom themes.
 - No password manager, no telemetry. Everything stays on your machine. An audit log of what the app did is kept in `~/.local/state/WebAppStars/audit.jsonl`.
 
 ## Install
@@ -59,6 +59,12 @@ npm run dist      # AppImage, .deb and .rpm into ./release
 Building the AppImage needs `libnss3-tools` (its tools are bundled) and the `.rpm` needs `rpm`. The `dev/` folder has a container (`dev/Dockerfile`) with everything, plus checks that run the real Electron under a virtual display: `dev/e2e.sh`, `dev/popup-check.js`, `dev/permission-check.js` and others.
 
 Documentation: [docs/architecture.md](docs/architecture.md), [docs/ad-blocking.md](docs/ad-blocking.md).
+
+## Languages
+
+English, Portuguese (Portugal), Portuguese (Brazil), Spanish, French, German and Italian. The language follows your system and can be changed in the manager.
+
+The translations were produced with AI and have not been reviewed by native speakers, so corrections are very welcome. To fix a text, edit `i18n/<code>.json`. To add a language, copy `i18n/en.json` to `i18n/<code>.json`, translate the values (never the keys), and add the language to `src/main/lang.ts`. `npm test` checks that every language file has exactly the same keys as English.
 
 ## Known limits
 

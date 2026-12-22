@@ -2,6 +2,7 @@ import { app, BrowserWindow, Menu, shell, clipboard } from "electron";
 import fs from "node:fs";
 import path from "node:path";
 import { isWeb } from "./navpolicy.js";
+import { fromLocale } from "./lang.js";
 import { auditWrite } from "./audit.js";
 
 // Web app windows have no menu bar or address bar, so the usual browser keys and the right click menu are added here.
@@ -34,7 +35,7 @@ export function clampZoom(level: number): number {
 }
 
 export function strings(): Record<string, string> {
-  const lang = app.getLocale().toLowerCase().startsWith("pt") ? "pt-PT" : "en";
+  const lang = fromLocale(app.getLocale());
   try {
     return JSON.parse(fs.readFileSync(path.join(app.getAppPath(), "i18n", `${lang}.json`), "utf8"));
   } catch {

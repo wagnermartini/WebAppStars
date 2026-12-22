@@ -4,6 +4,7 @@ import { resolve as resolvePermissions } from "./permissions.js";
 import type { Permissions } from "./permissions.js";
 import { cleanSites } from "./navpolicy.js";
 import { validId, validUrl } from "./blocklists.js";
+import { CODES } from "./lang.js";
 import { sanitize as sanitizeSettings } from "./settings.js";
 import type { Settings } from "./settings.js";
 
@@ -39,7 +40,7 @@ export interface Backup {
 
 const ICON_RE = /^data:image\/(?:png|svg\+xml);base64,[A-Za-z0-9+/=]+$/;
 const PREF_RULES: Record<string, RegExp> = {
-  lang: /^(?:en|pt-PT)$/,
+  lang: new RegExp(`^(?:${CODES.join("|")})$`),
   theme: /^(?:light|dark|custom)$/,
   accent: /^#[0-9a-fA-F]{6}$/,
   bg: /^#[0-9a-fA-F]{6}$/

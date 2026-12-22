@@ -1,6 +1,6 @@
 # Contributing to WebAppStars
 
-Thank you for helping. Bug reports, translations, documentation and code are all welcome.
+Thank you for helping. Bug reports, translations, documentation and code are all welcome. Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Reporting a bug
 

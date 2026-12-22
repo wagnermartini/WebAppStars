@@ -76,7 +76,7 @@ The translations were produced with AI and have not been reviewed by native spea
 
 ## Contributing
 
-Bug reports and pull requests are welcome. Please run `npm test` before sending a change. Security issues: open a private advisory on GitHub rather than a public issue.
+Bug reports and pull requests are welcome, under the [Code of Conduct](CODE_OF_CONDUCT.md). See [CONTRIBUTING.md](CONTRIBUTING.md) and run `npm test` before sending a change. Security issues: open a private advisory on GitHub rather than a public issue.
 
 ## How this project is made
 

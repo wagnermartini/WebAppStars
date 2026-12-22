@@ -1,0 +1,61 @@
+{
+  "name": "webappstars",
+  "version": "1.0.0-rc.3",
+  "description": "Turn websites into dedicated Linux desktop apps",
+  "main": "dist/src/main/index.js",
+  "license": "MIT",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node dist/tests/run.js",
+    "start": "npm run build && electron . --no-sandbox",
+    "dist": "npm run dist:appimage && npm run dist:packages",
+    "dist:appimage": "npm run build && ./dev/bundle-nss.sh && electron-builder --linux AppImage --publish never",
+    "dist:packages": "npm run build && electron-builder --linux --config build/builder-packages.json --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.1.2"
+  },
+  "build": {
+    "appId": "com.wagnermartini.webappstars",
+    "productName": "WebAppStars",
+    "files": [
+      "dist/src/**",
+      "src/renderer/**",
+      "i18n/**",
+      "lists/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icon.png",
+      "category": "Network"
+    },
+    "asar": true,
+    "extraResources": [
+      {
+        "from": "build/nss",
+        "to": "nss"
+      }
+    ]
+  },
+  "author": "Wagner Martini",
+  "homepage": "https://github.com/wagnermartini/WebAppStars",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wagnermartini/WebAppStars.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wagnermartini/WebAppStars/issues"
+  },
+  "desktopName": "webappstars.desktop"
+}

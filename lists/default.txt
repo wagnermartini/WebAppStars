@@ -1,0 +1,33 @@
+! WebAppStars bundled base list: well known advertising and tracking domains.
+! Add your own lists as *.txt files in ~/.config/WebAppStars/filters/
+||doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+||google-analytics.com^
+||googletagmanager.com^
+||googletagservices.com^
+||adservice.google.com^
+||adnxs.com^
+||adsrvr.org^
+||advertising.com^
+||taboola.com^
+||outbrain.com^
+||criteo.com^
+||criteo.net^
+||pubmatic.com^
+||rubiconproject.com^
+||openx.net^
+||scorecardresearch.com^
+||quantserve.com^
+||hotjar.com^
+||mixpanel.com^
+||amplitude.com^
+||segment.io^
+||facebook.net^
+||connect.facebook.net^
+||ads.twitter.com^
+||analytics.twitter.com^
+||ads.linkedin.com^
+||moatads.com^
+||2mdn.net^
+||amazon-adsystem.com^

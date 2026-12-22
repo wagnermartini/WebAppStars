@@ -1,0 +1,22 @@
+{
+  "appId": "com.wagnermartini.webappstars",
+  "productName": "WebAppStars",
+  "files": ["dist/src/**", "src/renderer/**", "i18n/**", "lists/**", "package.json"],
+  "directories": { "output": "release" },
+  "asar": true,
+  "linux": {
+    "target": ["deb", "rpm"],
+    "icon": "build/icon.png",
+    "category": "Network",
+    "maintainer": "Wagner Martini <wagnermartini@users.noreply.github.com>",
+    "synopsis": "Turn websites into dedicated desktop apps",
+    "description": "WebAppStars turns websites into dedicated desktop applications with their own window, icon, session and permissions, using an embedded Chromium."
+  },
+  "deb": {
+    "depends": ["libgtk-3-0 | libgtk-3-0t64", "libnotify4", "libnss3", "libxss1", "libxtst6", "xdg-utils", "libatspi2.0-0 | libatspi2.0-0t64", "libuuid1", "libsecret-1-0", "libasound2 | libasound2t64", "libnss3-tools"],
+    "recommends": ["libglib2.0-bin"]
+  },
+  "rpm": {
+    "depends": ["gtk3", "libnotify", "nss", "nss-tools", "libXScrnSaver", "libXtst", "xdg-utils", "at-spi2-core", "libuuid", "libsecret", "alsa-lib", "glib2"]
+  }
+}

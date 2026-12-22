@@ -1,0 +1,51 @@
+name: Release
+
+# Runs only on version tags and manual runs. Linux only (base CI rate).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to build and attach assets to
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - name: Install NSS tools (bundled in the AppImage) and rpm (to build the .rpm)
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libnss3-tools rpm
+      - name: Build AppImage, .deb and .rpm
+        run: npm run dist
+      - name: Generate SBOM (CycloneDX JSON)
+        run: |
+          mkdir -p out/sbom
+          npx --yes @cyclonedx/cyclonedx-npm --omit dev --output-format JSON \
+            --output-file "out/sbom/webappstars-sbom-${TAG}.cdx.json"
+      - name: Write checksums manifest
+        run: |
+          cd release
+          sha256sum *.AppImage *.deb *.rpm ../out/sbom/*.cdx.json > "SHA256SUMS-${TAG}.txt"
+      - name: Publish to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=""
+          case "$TAG" in *-*) flags="--prerelease";; esac
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes $flags
+          gh release upload "$TAG" release/*.AppImage release/*.deb release/*.rpm "out/sbom/webappstars-sbom-${TAG}.cdx.json" "release/SHA256SUMS-${TAG}.txt" --clobber

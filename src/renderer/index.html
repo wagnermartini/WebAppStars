@@ -1,0 +1,166 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self'; script-src 'self'">
+  <title>WebAppStars</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 data-i18n="app.title"></h1>
+    <div class="tools">
+      <label><span data-i18n="lang.label"></span>
+        <select id="lang"><option value="en">English</option><option value="pt-PT">Português</option></select></label>
+      <label><span data-i18n="theme.label"></span>
+        <select id="theme">
+          <option value="light" data-i18n="theme.light"></option>
+          <option value="dark" data-i18n="theme.dark"></option>
+          <option value="custom" data-i18n="theme.custom"></option>
+        </select></label>
+      <button id="settings" data-i18n="settings.open"></button>
+      <label id="customColors" hidden>
+        <span data-i18n="theme.accent"></span><input type="color" id="accent">
+        <span data-i18n="theme.background"></span><input type="color" id="bg">
+      </label>
+    </div>
+  </header>
+  <main>
+    <section id="listView">
+      <div class="bar"><h2 data-i18n="list.title"></h2><button id="add" class="primary" data-i18n="list.add"></button></div>
+      <p id="empty" data-i18n="list.empty" hidden></p>
+      <ul id="apps"></ul>
+    </section>
+    <section id="settingsView" hidden>
+      <div class="bar"><h2 data-i18n="settings.title"></h2><button id="settingsBack" data-i18n="settings.back"></button></div>
+      <div class="panel">
+        <fieldset class="certs">
+          <legend data-i18n="cert.title"></legend>
+          <p class="hint" data-i18n="cert.hint"></p>
+          <ul id="certList"></ul>
+          <p id="certStatus" class="hint"></p>
+          <div class="actions">
+            <button type="button" id="certPick" data-i18n="cert.import"></button>
+            <span id="certFile" class="hint"></span>
+          </div>
+          <div id="certPw" class="actions" hidden>
+            <input type="password" id="certPassword" autocomplete="off" data-i18n-placeholder="cert.password">
+            <button type="button" id="certGo" class="primary" data-i18n="cert.go"></button>
+          </div>
+          <p id="certMsg" class="hint"></p>
+        </fieldset>
+      </div>
+      <div class="panel lists">
+        <fieldset class="certs">
+          <legend data-i18n="lists.title"></legend>
+          <p class="hint" data-i18n="lists.hint"></p>
+          <ul id="blockLists"></ul>
+          <div class="actions">
+            <input id="listName" data-i18n-placeholder="lists.name" maxlength="60">
+            <input id="listUrl" type="url" placeholder="https://" data-i18n-placeholder="lists.url">
+            <button type="button" id="listAdd" data-i18n="lists.add"></button>
+          </div>
+          <p id="listMsg" class="hint"></p>
+        </fieldset>
+      </div>
+      <div class="panel lists">
+        <fieldset class="certs">
+          <legend data-i18n="dl.title"></legend>
+          <p class="hint" data-i18n="dl.hint"></p>
+          <label class="check"><input type="radio" name="dlMode" value="ask"><span data-i18n="dl.ask"></span></label>
+          <label class="check"><input type="radio" name="dlMode" value="auto"><span data-i18n="dl.auto"></span></label>
+          <div class="actions">
+            <span id="dlFolder" class="hint"></span>
+            <button type="button" id="dlChoose" data-i18n="dl.choose"></button>
+            <button type="button" id="dlReset" data-i18n="dl.reset"></button>
+          </div>
+          <label class="check"><input type="checkbox" id="dlNotify"><span data-i18n="dl.notify"></span></label>
+        </fieldset>
+      </div>
+      <div class="panel lists">
+        <fieldset class="certs">
+          <legend data-i18n="spell.title"></legend>
+          <p class="hint" data-i18n="spell.hint"></p>
+          <div id="spellLangs" class="langs"></div>
+        </fieldset>
+      </div>
+      <div class="panel lists">
+        <fieldset class="certs">
+          <legend data-i18n="backup.title"></legend>
+          <p class="hint" data-i18n="backup.hint"></p>
+          <div class="actions">
+            <button type="button" id="backupExport" data-i18n="backup.export"></button>
+            <button type="button" id="backupPick" data-i18n="backup.restore"></button>
+          </div>
+          <div id="backupChoice" hidden>
+            <p id="backupFound"></p>
+            <div class="actions">
+              <button type="button" id="backupMerge" class="primary" data-i18n="backup.merge"></button>
+              <button type="button" id="backupReplace" class="danger" data-i18n="backup.replace"></button>
+              <button type="button" id="backupCancel" data-i18n="form.cancel"></button>
+            </div>
+          </div>
+          <p id="backupMsg" class="hint"></p>
+        </fieldset>
+      </div>
+      <div class="panel lists">
+        <fieldset class="certs">
+          <legend data-i18n="about.title"></legend>
+          <p><b>WebAppStars</b> <span id="aboutVersion"></span></p>
+          <p class="hint" id="aboutEngine"></p>
+          <p class="hint"><span data-i18n="about.license"></span>: <span id="aboutLicense"></span></p>
+          <p class="hint" data-i18n="about.open"></p>
+          <div class="actions">
+            <button type="button" data-link="repo" data-i18n="about.repo"></button>
+            <button type="button" data-link="issues" data-i18n="about.issues"></button>
+            <button type="button" data-link="releases" data-i18n="about.releases"></button>
+            <button type="button" data-link="license" data-i18n="about.licenseText"></button>
+          </div>
+          <p class="hint" id="aboutRepo"></p>
+        </fieldset>
+      </div>
+    </section>
+    <section id="formView" hidden>
+      <form id="form">
+        <label><span data-i18n="form.name"></span><input id="name" required maxlength="60"></label>
+        <label><span data-i18n="form.url"></span><input id="url" type="url" required placeholder="https://"></label>
+        <div class="iconrow">
+          <img id="iconPreview" alt="" width="64" height="64">
+          <div>
+            <span data-i18n="form.icon"></span>
+            <div class="actions">
+              <button type="button" id="detect" data-i18n="form.detect"></button>
+              <button type="button" id="upload" data-i18n="form.upload"></button>
+            </div>
+            <p id="iconStatus" class="hint"></p>
+            <div id="choices" class="choices"></div>
+          </div>
+        </div>
+        <label><span data-i18n="form.extraSites"></span>
+          <textarea id="extraSites" rows="3" spellcheck="false" placeholder="login.example.com"></textarea>
+          <span class="hint" data-i18n="form.extraSitesHint"></span></label>
+        <label class="check"><input type="checkbox" id="spellcheck"><span data-i18n="form.spellcheck"></span></label>
+        <fieldset class="perms">
+          <legend data-i18n="perm.title"></legend>
+          <p class="hint" data-i18n="perm.hint"></p>
+          <label class="check"><input type="checkbox" data-perm="notifications"><span data-i18n="perm.notifications"></span></label>
+          <label class="check"><input type="checkbox" data-perm="fullscreen"><span data-i18n="perm.fullscreen"></span></label>
+          <label class="check"><input type="checkbox" data-perm="camera"><span data-i18n="perm.camera"></span></label>
+          <label class="check"><input type="checkbox" data-perm="microphone"><span data-i18n="perm.microphone"></span></label>
+          <label class="check"><input type="checkbox" data-perm="location"><span data-i18n="perm.location"></span></label>
+          <label class="check"><input type="checkbox" data-perm="clipboard"><span data-i18n="perm.clipboard"></span></label>
+          <label class="check"><input type="checkbox" data-perm="screen"><span data-i18n="perm.screen"></span></label>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="shortcut"><span data-i18n="form.shortcut"></span></label>
+        <label class="check"><input type="checkbox" id="blockAds"><span data-i18n="form.blockAds"></span></label>
+        <p id="error" class="error" hidden></p>
+        <div class="actions">
+          <button type="submit" class="primary" data-i18n="form.save"></button>
+          <button type="button" id="cancel" data-i18n="form.cancel"></button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

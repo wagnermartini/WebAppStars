@@ -8,7 +8,8 @@ process.argv.push("--app", "ctl");
 const cfg = path.join(process.env.XDG_CONFIG_HOME, "WebAppStars");
 fs.mkdirSync(cfg, { recursive: true });
 fs.writeFileSync(path.join(cfg, "apps.json"), JSON.stringify([{ id: "ctl", name: "Ctl", url: "http://127.0.0.1:8090/" }]));
-http.createServer((q, r) => { r.setHeader("content-type", "text/html"); r.end(`<title>${q.url}</title>${q.url}`); }).listen(8090, "127.0.0.1");
+const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+http.createServer((q, r) => { r.setHeader("content-type", "text/html"); r.end(`<title>${esc(q.url)}</title>${esc(q.url)}`); }).listen(8090, "127.0.0.1");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 app.on("browser-window-created", (_e, w) => w.webContents.once("did-finish-load", async () => {
   const wc = w.webContents;

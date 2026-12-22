@@ -68,6 +68,19 @@ Community leaders will follow these Community Impact Guidelines in determining t
 
 **Consequence**: A permanent ban from any sort of public interaction within the community.
 
+## Additional expectations for this project
+
+The sections above are the standard Contributor Covenant. WebAppStars adds the following, which are enforced in the same way as the rest (see Enforcement Guidelines).
+
+In issues, pull requests, discussions, releases and any other project space:
+
+- Do not post, link to or share malware, exploits aimed at other people's systems, stolen data or credentials. Describing a vulnerability in WebAppStars is welcome, but report it privately as explained in [SECURITY.md](SECURITY.md), and do not publish a working attack before it is fixed.
+- Do not submit contributions that hide behavior from users or do harm, such as backdoors, covert telemetry, credential capture, or ways to evade security tools. Such a contribution is declined, and sending one on purpose is treated as a serious violation.
+- Do not ask for, or offer, help to use or modify WebAppStars to monitor, track, deceive or impersonate other people, or to harass or defraud anyone.
+- Do not misrepresent unofficial builds as official releases, and do not distribute modified copies under the project's name in a way that could make users believe they are the official ones.
+
+Security research done in good faith, within the rules above, is welcome.
+
 ## Attribution
 
 This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 2.1, available at [https://www.contributor-covenant.org/version/2/1/code_of_conduct.html][v2.1].

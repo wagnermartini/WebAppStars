@@ -34,6 +34,7 @@ Rules that keep the project safe and consistent:
 - Colours come from CSS variables so the themes keep working.
 - Add or update a test for every change, and a real check in `dev/` when the behaviour needs the real Electron.
 - Keep changes small, with a clear commit message.
+- Open pull requests against the `dev` branch (see [docs/releasing.md](docs/releasing.md)).
 
 ## What will not be accepted
 

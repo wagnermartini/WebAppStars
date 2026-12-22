@@ -1,9 +1,14 @@
 name: Release
 
-# Runs only on version tags and manual runs. Linux only (base CI rate).
+# Release channels, decided by the tag name:
+#   v1.2.3         stable. The commit must be on main and package.json must say 1.2.3. Published as the Latest release.
+#   v1.2.3-dev.N   test build from the dev branch. Published as a pre-release; only the 3 newest are kept.
+#   v1.2.3-rc.N    release candidate. Published as a pre-release and kept.
+# Every release carries the three packages, the checksums and the SBOM.
+#
 # The packages are built inside Debian bookworm on purpose: the NSS tools bundled in the AppImage and the .deb and .rpm
 # then only need an old glibc and run on newer systems. Building on the newest Ubuntu would make them fail on systems
-# with older libraries.
+# with older libraries. Everything runs in one job so no Actions artifact storage is used.
 on:
   push:
     tags: ['v*']
@@ -27,6 +32,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.TAG }}
+          fetch-depth: 0 # needed to check that a stable tag is on main
+      - name: Work out the channel and check the tag
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          VERSION="${TAG#v}"
+          case "$TAG" in
+            *-dev.*) CHANNEL=dev ;;
+            *-*) CHANNEL=prerelease ;;
+            *) CHANNEL=stable ;;
+          esac
+          echo "CHANNEL=$CHANNEL" >> "$GITHUB_ENV"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "Tag $TAG is on the $CHANNEL channel"
+          if [ "$CHANNEL" = stable ]; then
+            git merge-base --is-ancestor "$TAG^{commit}" origin/main || { echo "A stable tag must point to a commit on main"; exit 1; }
+            [ "$(node -p "require('./package.json').version")" = "$VERSION" ] || { echo "package.json version does not match the tag"; exit 1; }
+          else
+            # Test builds take the version from the tag. Nothing is committed.
+            npm version "$VERSION" --no-git-tag-version --allow-same-version
+          fi
       - name: Install NSS tools (bundled in the AppImage), rpm and archive tools
         run: apt-get update -qq && apt-get install -y --no-install-recommends libnss3-tools rpm xz-utils binutils ca-certificates
       - run: npm ci
@@ -42,13 +67,24 @@ jobs:
         run: |
           cp out/sbom/*.cdx.json release/
           cd release
-          sha256sum *.AppImage *.deb *.rpm *.cdx.json > "SHA256SUMS-${TAG}.txt"
+          sha256sum ./*.AppImage ./*.deb ./*.rpm ./*.cdx.json | sed 's#  \./#  #' > "SHA256SUMS-${TAG}.txt"
       - name: Publish to GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           apt-get install -y --no-install-recommends gh
-          flags=""
-          case "$TAG" in *-*) flags="--prerelease";; esac
+          if [ "$CHANNEL" = stable ]; then flags="--latest"; else flags="--prerelease --latest=false"; fi
+          # shellcheck disable=SC2086 # the flags are meant to be split into separate words
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes $flags
           gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber release/*.AppImage release/*.deb release/*.rpm release/*.cdx.json "release/SHA256SUMS-${TAG}.txt"
+      - name: Keep only the 3 newest test builds
+        if: env.CHANNEL == 'dev'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '[.[] | select(.tag_name | test("-dev\\.[0-9]+$"))] | sort_by(.created_at) | reverse | .[3:] | .[].tag_name' |
+          while read -r old; do
+            echo "Removing old test build $old"
+            gh release delete "$old" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+          done

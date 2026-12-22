@@ -46,3 +46,14 @@ See docs/architecture.md.
 - `.github/workflows/ci.yml`: Linux only, `npm ci` and `npm test`; documentation only pushes (`docs/**`, `*.md`) are skipped; pull request runs are cancelled when superseded.
 - `.github/workflows/release.yml`: runs on `v*` tags and manual runs only; builds the AppImage, generates a CycloneDX SBOM and a SHA-256 manifest and attaches all three to the GitHub release.
 - Batch work into few pushes; no macOS or Windows jobs; artifacts that only pass between jobs use `retention-days: 1`; no `actions/cache` without a reason.
+
+## Branches and releases
+- `main` is stable (prod) and `dev` is for testing. Work and push on `dev`. Never release a stable tag, or merge `dev` into `main`, without the maintainer's approval.
+- Test builds: tag `dev` with `vX.Y.Z-dev.N` and push the tag. Stable: fast forward merge `dev` into `main` (`git merge --ff-only dev`), set the final version in `package.json`, tag `vX.Y.Z`. The Release workflow enforces this. See docs/releasing.md.
+- The maintainer tests the pre-releases on his own desktop; ask him for the result before promoting.
+
+## CI rules (Wagner's standards)
+- Documentation only pushes do not run CI (`paths-ignore`). Batch work into few pushes; tag a test build only when there is something to test.
+- No Actions artifacts between jobs (the release workflow is a single job); if one is ever needed, `retention-days: 1`. No `actions/cache` without a reason.
+- Every release, stable or test, carries a CycloneDX SBOM next to the packages and in the checksums file.
+- Say what a new job or tool costs per push before adding it. Dependabot version updates, if enabled: monthly, one group per ecosystem, small pull request limit.

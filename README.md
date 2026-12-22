@@ -33,6 +33,8 @@ Download the file for your system from the [releases page](https://github.com/wa
 | Debian, Ubuntu and derivatives | `webappstars_<version>_amd64.deb` | `sudo apt install ./webappstars_*_amd64.deb` |
 | Fedora and RPM based systems | `webappstars-<version>.x86_64.rpm` | `sudo dnf install ./webappstars-*.x86_64.rpm` |
 
+Releases marked "Latest" are stable. Pre-releases named `-dev.N` are test builds from the `dev` branch, meant for testers; they may have bugs. See [docs/releasing.md](docs/releasing.md).
+
 Every release also has a `SHA256SUMS` file and an SBOM (CycloneDX). Check the download with `sha256sum -c`.
 
 The AppImage includes the certificate tools. The `.deb` and `.rpm` depend on `libnss3-tools` and `nss-tools`, which the package manager installs for you.

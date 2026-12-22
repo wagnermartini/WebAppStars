@@ -210,6 +210,28 @@ const tests: Array<[string, () => void | Promise<void>]> = [
     const out = "certutil: Checking token \"NSS Certificate DB\" in slot \"NSS User Private Key and Certificate Services\"\n< 0> rsa      3b2f9a77c1d4e5f60718293a4b5c6d7e8f901234   My Company Cert\n< 1> rsa      aabbccddeeff00112233445566778899aabbccdd   Other, Name (ID 1)\n";
     assert.deepEqual(certstore.parseKeys(out), ["My Company Cert", "Other, Name (ID 1)"]);
   }],
+  ["security guardrails: no hidden network, servers, mining or code execution", () => {
+    const root = path.join(process.cwd(), "src");
+    const files: string[] = [];
+    const walk = (d: string): void => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.(ts|js|html|css)$/.test(e.name)) files.push(f); } };
+    walk(root);
+    const rel = (f: string) => path.relative(root, f).replace(/\\/g, "/");
+    const text = new Map(files.map((f) => [rel(f), fs.readFileSync(f, "utf8")]));
+    const withAny = (re: RegExp) => [...text.entries()].filter(([, t]) => re.test(t)).map(([f]) => f).sort();
+
+    // Network access from the app itself exists in exactly two places: block list download and icon detection.
+    assert.deepEqual(withAny(/\bfetch\(|net\.request|https?\.request|WebSocket|net\.connect|dgram|XMLHttpRequest/), ["main/blocklists.ts", "main/icons.ts"]);
+    // Running system tools is limited to these files (fixed tools and fixed arguments).
+    assert.deepEqual(withAny(/child_process/), ["main/certstore.ts", "main/desktop.ts", "main/icons.ts", "main/launcher.ts", "main/manager.ts"]);
+    // No listening servers, no evaluated code, no scripts or styles injected into pages.
+    assert.deepEqual(withAny(/createServer\(|\.listen\(|\beval\(|new Function\(|executeJavaScript\(|insertCSS\(|webContents\.debugger/), []);
+    // No telemetry, crash reporting, auto update or cryptocurrency mining.
+    assert.deepEqual(withAny(/crashReporter|autoUpdater|electron-updater|sentry|google-analytics|segment\.io|mixpanel|stratum\+|xmrig|coinhive|cryptonight|monero|minergate/i), []);
+    // The only web addresses written in the code are these (block list presets and the project links).
+    const hosts = new Set<string>();
+    for (const t of text.values()) for (const m of t.matchAll(/https?:\/\/([a-zA-Z0-9.-]+)/g)) hosts.add(m[1]);
+    assert.deepEqual([...hosts].sort(), ["adguardteam.github.io", "easylist.to", "github.com", "pgl.yoyo.org", "raw.githubusercontent.com"]);
+  }],
   ["every language file has exactly the same keys as English", () => {
     const load = (l: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), "i18n", l + ".json"), "utf8")) as Record<string, string>;
     const en = load("en");

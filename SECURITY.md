@@ -32,7 +32,7 @@ This project is maintained in spare time, so replies are best effort and there i
 
 ## How WebAppStars protects you, and its limits
 
-See [docs/security-model.md](docs/security-model.md): what the app does on the network, how web apps are isolated, what is stored where, the known risks and how releases are built and checked.
+See [docs/security-model.md](docs/security-model.md): what the app does and does not do (no backdoors, dormant code, mining or credential theft), what it does on the network, how web apps are isolated, what is stored where, the known risks and how releases are built and checked.
 
 ## Misuse
 

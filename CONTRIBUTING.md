@@ -33,14 +33,19 @@ Rules that keep the project safe and consistent:
 
 ## What will not be accepted
 
-To keep the app trustworthy, a pull request will be declined if it adds any of these:
+To keep the app trustworthy, a pull request will be declined, and the author may be removed from the project, if it adds any of these:
 
+- backdoors: hidden accounts, hard coded credentials, secret commands, or any way for someone to access or control a user's computer or web apps;
+- dormant or delayed behavior: code that does nothing until a date, a remote signal or a condition, "sleeper" features, and anything that could turn installations into a botnet, for example to carry out DDoS attacks, send spam, scan networks or relay other people's traffic;
+- cryptocurrency mining, or any use of the user's CPU, GPU, memory or network connection for someone else's benefit;
+- theft or collection of credentials, passwords, tokens, cookies, keys, certificates, files, browsing history or any personal information, and sending any of it anywhere;
 - telemetry, usage statistics or crash reports sent anywhere, or any network access the user did not start;
-- covert data collection, tracking or fingerprinting;
-- remote access or control, or any way to run code received from a server;
-- capturing or storing passwords, tokens or other credentials;
-- ways to hide the app, to disguise it or to evade antivirus or security tools;
-- features aimed at monitoring other people without their knowledge.
+- code that downloads and runs other code, or updates the app from an unverified source;
+- covert tracking, fingerprinting or monitoring of people without their knowledge;
+- ways to hide the app, disguise it or evade antivirus and security tools;
+- features whose main purpose is illegal, fraudulent or to harm people, or to use a service without authorization.
+
+Some of this is checked automatically: the test "security guardrails" in `tests/run.ts` fails when the code gains a new network call, a new place that starts programs, a listening server, evaluated code, injected scripts, telemetry, mining keywords or a new web address. If your change needs one of these for a good reason, say why in the pull request and update that test deliberately, so a reviewer sees it.
 
 ## Contributions made with AI
 

@@ -11,6 +11,18 @@ WebAppStars itself sends no telemetry, no crash reports and no usage statistics,
 
 Everything else is the web app's own traffic, plus Chromium's download of spell check dictionaries from Google servers the first time a language is used.
 
+## What the app does not do
+
+By design, and checked by an automated test (`security guardrails` in `tests/run.ts`), WebAppStars has:
+
+- no backdoor, no hidden account or hard coded credential, no remote control and no listening server;
+- no dormant or delayed behavior and nothing that could take part in DDoS attacks, spam, scanning or traffic relaying;
+- no cryptocurrency mining and no use of your computer for anyone else's benefit;
+- no collection of credentials, secrets, files, history or personal information, and nothing sent anywhere without you starting it;
+- no code downloaded and executed, and no scripts or styles injected into the pages you open.
+
+The test fails if the code gains a new network call, a new place that starts programs, a server, evaluated or injected code, telemetry, mining keywords or a new web address, so a change like that cannot slip in unnoticed. It is a safety net for reviewers, not a proof of absence: read the code and the changes you depend on.
+
 ## Isolation
 
 - Every web app has its own profile folder and session. Cookies, logins and certificate choices are never shared between web apps.

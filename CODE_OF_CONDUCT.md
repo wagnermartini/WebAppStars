@@ -74,8 +74,9 @@ The sections above are the standard Contributor Covenant. WebAppStars adds the f
 
 In issues, pull requests, discussions, releases and any other project space:
 
-- Do not post, link to or share malware, exploits aimed at other people's systems, stolen data or credentials. Describing a vulnerability in WebAppStars is welcome, but report it privately as explained in [SECURITY.md](SECURITY.md), and do not publish a working attack before it is fixed.
-- Do not submit contributions that hide behavior from users or do harm, such as backdoors, covert telemetry, credential capture, or ways to evade security tools. Such a contribution is declined, and sending one on purpose is treated as a serious violation.
+- Do not post, link to or share malware, exploits aimed at other people's systems, stolen data, credentials or secrets. Describing a vulnerability in WebAppStars is welcome, but report it privately as explained in [SECURITY.md](SECURITY.md), and do not publish a working attack before it is fixed.
+- Do not submit contributions that hide behavior from users or do harm: backdoors, dormant or delayed code that could later be used for attacks such as DDoS or spam, cryptocurrency mining, theft or collection of credentials, secrets or personal information, covert telemetry, or ways to evade security tools. Such a contribution is declined, and sending one on purpose is treated as a serious violation.
+- Do not use project spaces to organize, request or offer help with attacks, fraud, unauthorized access to systems or accounts, or any other illegal or illegitimate activity.
 - Do not ask for, or offer, help to use or modify WebAppStars to monitor, track, deceive or impersonate other people, or to harass or defraud anyone.
 - Do not misrepresent unofficial builds as official releases, and do not distribute modified copies under the project's name in a way that could make users believe they are the official ones.
 

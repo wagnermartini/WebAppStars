@@ -5,27 +5,35 @@ import { execFile } from "node:child_process";
 import { auditWrite } from "./audit.js";
 
 // Chromium (and so Electron) reads client certificates from the shared NSS database of the user.
-// We import into it with the NSS tools (pk12util, certutil): bundled in the AppImage, or found on PATH.
+// We import into it with the NSS tools (pk12util, certutil): found on PATH, or bundled in the AppImage.
 export function dbDir(): string {
   return path.join(process.env.HOME ?? os.homedir(), ".pki", "nssdb");
 }
 const db = () => "sql:" + dbDir();
 
+// Tools of the system are preferred: they always match the system's NSS libraries. The copy shipped in the AppImage is a
+// self-contained fallback (tools plus their own NSS libraries), used with LD_LIBRARY_PATH so it works on any system.
+export function bundledDir(): string {
+  return path.join(process.resourcesPath ?? "", "nss");
+}
+
 export function toolPath(name: string): string | undefined {
-  const bundled = path.join(process.resourcesPath ?? "", "nss", name);
-  if (fs.existsSync(bundled)) return bundled;
   for (const dir of (process.env.PATH ?? "").split(":")) {
     const f = path.join(dir, name);
-    if (fs.existsSync(f)) return f;
+    if (dir && fs.existsSync(f)) return f;
   }
-  return undefined;
+  const bundled = path.join(bundledDir(), name);
+  return fs.existsSync(bundled) ? bundled : undefined;
 }
 
 function run(tool: string, args: string[]): Promise<{ ok: boolean; out: string }> {
   const bin = toolPath(tool);
   if (!bin) return Promise.resolve({ ok: false, out: `missing:${tool}` });
+  const env = bin.startsWith(bundledDir() + path.sep)
+    ? { ...process.env, LD_LIBRARY_PATH: [bundledDir(), process.env.LD_LIBRARY_PATH].filter(Boolean).join(":") }
+    : process.env;
   return new Promise((resolve) =>
-    execFile(bin, args, { timeout: 30000 }, (err, stdout, stderr) => resolve({ ok: !err, out: String(stdout) + String(stderr) })));
+    execFile(bin, args, { timeout: 30000, env }, (err, stdout, stderr) => resolve({ ok: !err, out: String(stdout) + String(stderr) })));
 }
 
 async function ensureDb(): Promise<boolean> {

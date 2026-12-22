@@ -109,6 +109,19 @@ const tests: Array<[string, () => void | Promise<void>]> = [
       ["https://auth.example.org/realms/x?y=1", "https://auth.example.org/", "https://example.org/", "https://www.example.org/"]);
     assert.deepEqual(det.fallbackPages("http://192.0.2.50:8080/a"), ["http://192.0.2.50:8080/a", "http://192.0.2.50:8080/"]);
   }],
+  ["system certificate tools are preferred over the bundled ones", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wasp-tools-"));
+    fs.writeFileSync(path.join(dir, "certutil"), "#!/bin/sh\n", { mode: 0o755 });
+    const oldPath = process.env.PATH;
+    try {
+      process.env.PATH = dir;
+      assert.equal(certstore.toolPath("certutil"), path.join(dir, "certutil"));
+      process.env.PATH = "/nonexistent";
+      assert.equal(certstore.toolPath("certutil"), undefined); // no system tool and no bundle in a test run
+    } finally {
+      process.env.PATH = oldPath;
+    }
+  }],
   ["certutil output is parsed into user certificates", () => {
     const out = "Certificate Nickname                                         Trust Attributes\n\nMy Company Cert                                              u,u,u\nSome CA                                                      CT,C,C\n";
     assert.deepEqual(certstore.parseList(out), ["My Company Cert"]);

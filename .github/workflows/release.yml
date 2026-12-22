@@ -1,6 +1,9 @@
 name: Release
 
 # Runs only on version tags and manual runs. Linux only (base CI rate).
+# The packages are built inside Debian bookworm on purpose: the NSS tools bundled in the AppImage and the .deb and .rpm
+# then only need an old glibc and run on newer systems. Building on the newest Ubuntu would make them fail on systems
+# with older libraries.
 on:
   push:
     tags: ['v*']
@@ -11,25 +14,23 @@ on:
         required: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    container: node:22-bookworm
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.TAG }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
+      - name: Install NSS tools (bundled in the AppImage), rpm and archive tools
+        run: apt-get update -qq && apt-get install -y --no-install-recommends libnss3-tools rpm xz-utils binutils ca-certificates
       - run: npm ci
       - run: npm test
-      - name: Install NSS tools (bundled in the AppImage) and rpm (to build the .rpm)
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libnss3-tools rpm
       - name: Build AppImage, .deb and .rpm
         run: npm run dist
       - name: Generate SBOM (CycloneDX JSON)
@@ -41,11 +42,35 @@ jobs:
         run: |
           cd release
           sha256sum *.AppImage *.deb *.rpm ../out/sbom/*.cdx.json > "SHA256SUMS-${TAG}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          retention-days: 1
+          path: |
+            release/*.AppImage
+            release/*.deb
+            release/*.rpm
+            release/SHA256SUMS-*.txt
+            out/sbom/*.cdx.json
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: files
       - name: Publish to GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           flags=""
           case "$TAG" in *-*) flags="--prerelease";; esac
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes $flags
-          gh release upload "$TAG" release/*.AppImage release/*.deb release/*.rpm "out/sbom/webappstars-sbom-${TAG}.cdx.json" "release/SHA256SUMS-${TAG}.txt" --clobber
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes $flags
+          find files -type f | sort
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber $(find files -type f)

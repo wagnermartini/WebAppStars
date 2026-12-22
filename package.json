@@ -1,6 +1,6 @@
 {
   "name": "webappstars",
-  "version": "1.0.0-rc.4",
+  "version": "1.0.0-rc.5",
   "description": "Turn websites into dedicated Linux desktop apps",
   "main": "dist/src/main/index.js",
   "license": "MIT",

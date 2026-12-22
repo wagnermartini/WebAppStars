@@ -52,6 +52,7 @@ The app does not evaluate downloaded or user supplied code, and it does not inje
 
 - Official packages are the files attached to the releases of this repository, built by the project's workflow from the tagged source. Each release has a `SHA256SUMS` file and an SBOM in CycloneDX format. Check a download with `sha256sum -c`.
 - Dependencies are few and pinned by `package-lock.json`; CI installs with `npm ci`.
+- The shipped app has no npm runtime dependencies; only build tools (electron-builder and its dependencies) are installed at build time. `package.json` has `overrides` that force patched versions of four libraries that electron-builder still pins to older releases (`semver`, `tar`, `plist`, `minimatch`), so `npm audit` reports no known vulnerabilities. Remove an override when electron-builder updates that library itself; the three packages are built and installed in clean systems to check that nothing broke.
 - Unofficial builds, mirrors and repackaged copies are not supported and not endorsed. If you did not get the file from the releases page, check it against the checksums or build from source.
 
 ## Responsible use

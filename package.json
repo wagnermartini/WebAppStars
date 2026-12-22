@@ -57,5 +57,11 @@
   "bugs": {
     "url": "https://github.com/wagnermartini/WebAppStars/issues"
   },
-  "desktopName": "webappstars.desktop"
+  "desktopName": "webappstars.desktop",
+  "overrides": {
+    "semver": "^7.8.6",
+    "tar": "^8.1.12",
+    "plist": "^6.0.1",
+    "minimatch": "^11.0.22"
+  }
 }

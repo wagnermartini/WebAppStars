@@ -14,7 +14,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -40,37 +40,15 @@ jobs:
             --output-file "out/sbom/webappstars-sbom-${TAG}.cdx.json"
       - name: Write checksums manifest
         run: |
+          cp out/sbom/*.cdx.json release/
           cd release
-          sha256sum *.AppImage *.deb *.rpm ../out/sbom/*.cdx.json > "SHA256SUMS-${TAG}.txt"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: release-files
-          retention-days: 1
-          path: |
-            release/*.AppImage
-            release/*.deb
-            release/*.rpm
-            release/SHA256SUMS-*.txt
-            out/sbom/*.cdx.json
-
-  publish:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: release-files
-          path: files
+          sha256sum *.AppImage *.deb *.rpm *.cdx.json > "SHA256SUMS-${TAG}.txt"
       - name: Publish to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          apt-get install -y --no-install-recommends gh
           flags=""
           case "$TAG" in *-*) flags="--prerelease";; esac
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes $flags
-          find files -type f | sort
-          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber $(find files -type f)
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber release/*.AppImage release/*.deb release/*.rpm release/*.cdx.json "release/SHA256SUMS-${TAG}.txt"

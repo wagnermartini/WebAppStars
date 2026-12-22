@@ -31,6 +31,17 @@ Rules that keep the project safe and consistent:
 - Add or update a test for every change, and a real check in `dev/` when the behaviour needs the real Electron.
 - Keep changes small, with a clear commit message.
 
+## What will not be accepted
+
+To keep the app trustworthy, a pull request will be declined if it adds any of these:
+
+- telemetry, usage statistics or crash reports sent anywhere, or any network access the user did not start;
+- covert data collection, tracking or fingerprinting;
+- remote access or control, or any way to run code received from a server;
+- capturing or storing passwords, tokens or other credentials;
+- ways to hide the app, to disguise it or to evade antivirus or security tools;
+- features aimed at monitoring other people without their knowledge.
+
 ## Contributions made with AI
 
 Allowed, as this project is itself made that way. Say so in the pull request, and make sure you have run the tests and understand what the change does.

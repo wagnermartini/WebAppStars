@@ -106,5 +106,6 @@
   "cert.listFailed": "Der Zertifikatspeicher konnte nicht gelesen werden",
   "cert.none": "Keine Zertifikate gefunden",
   "cert.noneForClient": "Der Speicher enthält kein Zertifikat mit privatem Schlüssel",
-  "cert.inStore": "Zertifikate im Speicher"
+  "cert.inStore": "Zertifikate im Speicher",
+  "backup.checkSites": "Prüfe zuerst die Adressen: Eine Sicherung kann Web-Apps für beliebige Adressen hinzufügen. Stelle nur Sicherungen wieder her, die du selbst erstellt hast oder denen du vertraust."
 }

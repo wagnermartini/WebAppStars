@@ -60,6 +60,10 @@ Building the AppImage needs `libnss3-tools` (its tools are bundled) and the `.rp
 
 Documentation: [docs/architecture.md](docs/architecture.md), [docs/ad-blocking.md](docs/ad-blocking.md).
 
+## Security and responsible use
+
+No telemetry, no auto updater, no code injected into pages. See [docs/security-model.md](docs/security-model.md) for what the app does on the network, how web apps are isolated, what is stored where and the known limits, and [SECURITY.md](SECURITY.md) to report a vulnerability. WebAppStars is a personal desktop tool: please do not use it to deceive, track or spy on people, or to spread malware. Only download it from the releases of this repository and check the checksums.
+
 ## Languages
 
 English, Portuguese (Portugal), Portuguese (Brazil), Spanish, French, German and Italian. The language follows your system and can be changed in the manager.

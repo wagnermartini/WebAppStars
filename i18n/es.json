@@ -106,5 +106,6 @@
   "cert.listFailed": "No se pudo leer el almacén de certificados",
   "cert.none": "No se encontró ningún certificado",
   "cert.noneForClient": "El almacén no tiene ningún certificado con clave privada",
-  "cert.inStore": "certificados en el almacén"
+  "cert.inStore": "certificados en el almacén",
+  "backup.checkSites": "Comprueba primero las direcciones: una copia puede añadir aplicaciones web para cualquier dirección. Restaura solo copias que hayas hecho tú o en las que confíes."
 }

@@ -106,5 +106,6 @@
   "cert.listFailed": "The certificate store could not be read",
   "cert.none": "No certificates found",
   "cert.noneForClient": "The store has no certificate with a private key",
-  "cert.inStore": "certificates in the store"
+  "cert.inStore": "certificates in the store",
+  "backup.checkSites": "Check the addresses first: a backup can add web apps for any address. Only restore backups you made yourself or trust."
 }

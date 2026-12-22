@@ -180,6 +180,15 @@ $("backupPick").onclick = async () => {
   if (r.canceled) return;
   if (!r.ok) { $("backupChoice").hidden = true; $("backupMsg").textContent = `${t("backup.invalid")} (${r.error})`; return; }
   $("backupFound").textContent = `${t("backup.found")}: ${r.apps} ${t("backup.apps")}${r.createdAt ? " · " + when(r.createdAt) : ""}`;
+  const ul = $("backupSites");
+  ul.replaceChildren();
+  for (const site of r.sites ?? []) {
+    const li = document.createElement("li");
+    const b = document.createElement("b"); b.textContent = site.name;
+    const o = document.createElement("span"); o.className = "hint"; o.textContent = " " + site.origin;
+    li.append(b, o);
+    ul.append(li);
+  }
   $("backupChoice").hidden = false;
 };
 $("backupCancel").onclick = () => { $("backupChoice").hidden = true; };

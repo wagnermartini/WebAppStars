@@ -43,3 +43,6 @@ textarea { background:var(--bg); border:1px solid var(--border); border-radius:8
 .actions input { flex:1; min-width:0; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px 10px; }
 .langs { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:4px 12px; max-height:220px; overflow:auto; border:1px solid var(--border); border-radius:8px; padding:8px; }
 .langs label { display:flex; gap:6px; align-items:center; font-size:13px; }
+ul.sites { max-height:180px; overflow:auto; gap:4px; margin:6px 0 10px; }
+ul.sites li { padding:4px 10px; font-size:13px; }
+ul.sites li b { font-weight:600; }

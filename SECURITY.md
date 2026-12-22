@@ -29,3 +29,11 @@ This project is maintained in spare time, so replies are best effort and there i
 - Vulnerabilities in a website you open with WebAppStars: report those to the website.
 - Vulnerabilities in Electron or Chromium: report them upstream. WebAppStars updates Electron regularly and a fix arrives in a new release.
 - Problems that need an attacker who already controls your user account or your computer.
+
+## How WebAppStars protects you, and its limits
+
+See [docs/security-model.md](docs/security-model.md): what the app does on the network, how web apps are isolated, what is stored where, the known risks and how releases are built and checked.
+
+## Misuse
+
+WebAppStars is a personal desktop tool and has no feature to monitor people, hide itself or control a computer remotely. If you find the code or a modified copy being used to deceive, track or harm people, or to spread malware, report it to GitHub. If it looks like a weakness in this project that makes such abuse easier, report it here, privately, as a vulnerability.

@@ -65,7 +65,9 @@ export function registerIpc(): void {
     if (r.canceled || !r.filePaths[0]) return { ok: false, canceled: true };
     try {
       pendingBackup = backupio.readBackup(r.filePaths[0]);
-      return { ok: true, apps: pendingBackup.apps.length, lists: pendingBackup.lists.length, createdAt: pendingBackup.createdAt };
+      // The addresses are shown before anything is restored: a backup can add web apps for any address.
+      const sites = pendingBackup.apps.slice(0, 100).map((a) => ({ name: a.name, origin: new URL(a.url).origin }));
+      return { ok: true, apps: pendingBackup.apps.length, lists: pendingBackup.lists.length, createdAt: pendingBackup.createdAt, sites };
     } catch (err) {
       pendingBackup = null;
       auditWrite("backup.restore", "Denied", undefined, (err as Error).message);

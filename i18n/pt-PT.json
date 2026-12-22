@@ -106,5 +106,6 @@
   "cert.listFailed": "Não foi possível ler o repositório de certificados",
   "cert.none": "Nenhum certificado encontrado",
   "cert.noneForClient": "O repositório não tem nenhum certificado com chave privada",
-  "cert.inStore": "certificados no repositório"
+  "cert.inStore": "certificados no repositório",
+  "backup.checkSites": "Confirma primeiro os endereços: uma cópia pode juntar web apps para qualquer endereço. Restaura apenas cópias que tu fizeste ou em que confias."
 }

@@ -106,5 +106,6 @@
   "cert.listFailed": "Non è stato possibile leggere l'archivio dei certificati",
   "cert.none": "Nessun certificato trovato",
   "cert.noneForClient": "L'archivio non contiene nessun certificato con chiave privata",
-  "cert.inStore": "certificati nell'archivio"
+  "cert.inStore": "certificati nell'archivio",
+  "backup.checkSites": "Controlla prima gli indirizzi: un backup può aggiungere app web per qualsiasi indirizzo. Ripristina solo backup creati da te o di cui ti fidi."
 }

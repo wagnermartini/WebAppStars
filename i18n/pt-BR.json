@@ -107,5 +107,8 @@
   "cert.none": "Nenhum certificado encontrado",
   "cert.noneForClient": "O repositório não tem nenhum certificado com chave privada",
   "cert.inStore": "certificados no repositório",
-  "backup.checkSites": "Confira primeiro os endereços: um backup pode adicionar aplicativos web para qualquer endereço. Restaure apenas backups que você mesmo fez ou em que confia."
+  "backup.checkSites": "Confira primeiro os endereços: um backup pode adicionar aplicativos web para qualquer endereço. Restaure apenas backups que você mesmo fez ou em que confia.",
+  "about.diag": "Copiar diagnóstico",
+  "about.diagDone": "Copiado. Cole no seu relato.",
+  "about.diagHint": "Detalhes técnicos do seu sistema (versões, ambiente de trabalho, tipo de sessão, ferramentas) para incluir em um relato de erro. Não contém nomes, endereços nem pastas do seu diretório pessoal."
 }

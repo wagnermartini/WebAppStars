@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, screen, session } from "electron";
+import { app, BrowserWindow, clipboard, dialog, ipcMain, screen, session } from "electron";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -12,6 +12,7 @@ import * as appops from "./appops.js";
 import * as backup from "./backup.js";
 import * as backupio from "./backupio.js";
 import * as appSettings from "./settings.js";
+import * as diagnostics from "./diagnostics.js";
 import * as about from "./about.js";
 import * as blocklists from "./blocklists.js";
 import * as perms from "./permissions.js";
@@ -98,6 +99,11 @@ export function registerIpc(): void {
   });
   ipcMain.handle("spell:languages", () => session.defaultSession.availableSpellCheckerLanguages);
   ipcMain.handle("about:get", () => about.info());
+  ipcMain.handle("about:diagnostics", () => {
+    const text = diagnostics.collect();
+    clipboard.writeText(text);
+    return text;
+  });
   ipcMain.handle("about:open", (_e, key: string) => about.openLink(String(key)));
   ipcMain.handle("lists:get", () => blocklists.list());
   ipcMain.handle("lists:toggle", async (_e, id: string, on: boolean) => {

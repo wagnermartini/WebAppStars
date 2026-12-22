@@ -107,5 +107,8 @@
   "cert.none": "Keine Zertifikate gefunden",
   "cert.noneForClient": "Der Speicher enthält kein Zertifikat mit privatem Schlüssel",
   "cert.inStore": "Zertifikate im Speicher",
-  "backup.checkSites": "Prüfe zuerst die Adressen: Eine Sicherung kann Web-Apps für beliebige Adressen hinzufügen. Stelle nur Sicherungen wieder her, die du selbst erstellt hast oder denen du vertraust."
+  "backup.checkSites": "Prüfe zuerst die Adressen: Eine Sicherung kann Web-Apps für beliebige Adressen hinzufügen. Stelle nur Sicherungen wieder her, die du selbst erstellt hast oder denen du vertraust.",
+  "about.diag": "Diagnose kopieren",
+  "about.diagDone": "Kopiert. Füge es in deinen Bericht ein.",
+  "about.diagHint": "Technische Angaben zu deinem System (Versionen, Desktop, Sitzungstyp, Werkzeuge) für einen Fehlerbericht. Es enthält keine Namen, Adressen oder Ordner aus deinem Home-Verzeichnis."
 }

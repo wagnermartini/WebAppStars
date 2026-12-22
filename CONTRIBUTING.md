@@ -6,6 +6,10 @@ Thank you for helping. Bug reports, translations, documentation and code are all
 
 Open an issue and say: the WebAppStars version (Settings, About), your distribution, desktop and whether it is Wayland or X11, what you did and what happened. The lines of `~/.local/state/WebAppStars/audit.jsonl` around the problem help a lot. They contain no passwords, but check them before pasting. For security problems do not open an issue, see [SECURITY.md](SECURITY.md).
 
+## Testing on other desktops
+
+Testing on KDE Plasma, XFCE, Cinnamon, COSMIC and other desktops is one of the most useful contributions. Follow [docs/desktop-testing.md](docs/desktop-testing.md) and open a "Compatibility report" issue.
+
 ## Translations
 
 Edit `i18n/<code>.json`, or add a language: copy `i18n/en.json`, translate the values (never the keys) and add the language to `src/main/lang.ts`. `npm test` checks that every language has exactly the same keys as English. Native speaker corrections to the existing translations are especially welcome.

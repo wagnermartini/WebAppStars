@@ -19,6 +19,7 @@ contextBridge.exposeInMainWorld("wa", {
   listsAdd: (name: string, url: string) => ipcRenderer.invoke("lists:add", name, url),
   listsRemove: (id: string) => ipcRenderer.invoke("lists:remove", id),
   listsUpdate: (id: string) => ipcRenderer.invoke("lists:update", id),
+  aboutDiagnostics: () => ipcRenderer.invoke("about:diagnostics"),
   aboutGet: () => ipcRenderer.invoke("about:get"),
   aboutOpen: (key: string) => ipcRenderer.invoke("about:open", key),
   backupExport: (prefs: Record<string, string>) => ipcRenderer.invoke("backup:export", prefs),

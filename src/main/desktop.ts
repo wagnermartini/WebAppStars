@@ -4,6 +4,7 @@ import { execFile } from "node:child_process";
 import path from "node:path";
 import { dataHome } from "./paths.js";
 import { auditWrite } from "./audit.js";
+import { detect, shortcutTrust } from "./desktopenv.js";
 import type { WebApp } from "./registry.js";
 
 export function wmClass(app: WebApp): string {
@@ -54,8 +55,9 @@ export function install(app: WebApp, exec: string[], iconPath?: string, desktopS
     const s = shortcutPath(app);
     fs.mkdirSync(path.dirname(s), { recursive: true });
     fs.writeFileSync(s, text, { mode: 0o755 });
-    // GNOME shows untrusted launchers on the desktop as broken files until they are marked as trusted.
-    execFile("gio", ["set", s, "metadata::trusted", "true"], () => undefined);
+    // Desktops show launchers they do not trust as broken files or ask for confirmation, and each keeps the "trusted"
+    // mark in its own way (GNOME and Cinnamon: trusted flag, XFCE: a checksum of the file, KDE: executable bit only).
+    for (const args of shortcutTrust(detect(process.env).family, s, text)) execFile("gio", args, () => undefined);
   } else fs.rmSync(shortcutPath(app), { force: true });
   execFile("update-desktop-database", [path.dirname(f)], () => undefined); // optional, ignore errors
   auditWrite("desktop.install", "Allowed", app.id);

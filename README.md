@@ -96,6 +96,20 @@ English, Portuguese (Portugal), Portuguese (Brazil), Spanish, French, German and
 
 The translations were produced with AI and have not been reviewed by native speakers, so corrections are very welcome. To fix a text, edit `i18n/<code>.json`. To add a language, copy `i18n/en.json` to `i18n/<code>.json`, translate the values (never the keys), and add the language to `src/main/lang.ts`. `npm test` checks that every language file has exactly the same keys as English.
 
+## Desktop compatibility
+
+| Desktop | Session | Status |
+|---|---|---|
+| GNOME | Wayland | Tested. The unread count needs Ubuntu Dock or Dash to Dock. The window position is not restored |
+| GNOME | X11 | Not tested yet. Expected to work, with the window position restored |
+| KDE Plasma | Wayland and X11 | Not tested yet. The unread count should show on the task manager. Screen sharing needs the Plasma portal |
+| XFCE | X11 | Not tested yet. The window class matches the menu entry (checked under XFCE's window manager). The desktop shortcut gets XFCE's trusted launcher mark. No unread count |
+| Cinnamon | X11 | Not tested yet. No unread count expected |
+| COSMIC | Wayland | Not tested yet. The newest desktop, so launcher marks and the unread count are unknown |
+| MATE, LXQt, Budgie, others | | Not tested yet |
+
+Testers are very welcome: [docs/desktop-testing.md](docs/desktop-testing.md) has a checklist of about ten minutes, and Settings, About has a "Copy diagnostics" button for reports (no names, addresses or folders of your home are included).
+
 ## Known limits
 
 - On Wayland a window cannot choose its own position, so only the size is restored (X11 sessions restore both).
@@ -103,7 +117,7 @@ The translations were produced with AI and have not been reviewed by native spea
 - Widevine DRM is not included, so protected video services will not play.
 - YouTube video ads are not blocked (see the ad blocking note).
 - Screen sharing through the Wayland system portal has not been tested on a real desktop yet (the X11 path has).
-- Tested on GNOME Wayland only; KDE, XFCE and others are expected to work for the basics but are untested.
+- Tested on GNOME Wayland only; other desktops are expected to work for the basics, see the table above.
 
 ## Contributing
 

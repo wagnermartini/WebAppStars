@@ -107,5 +107,8 @@
   "cert.none": "No se encontró ningún certificado",
   "cert.noneForClient": "El almacén no tiene ningún certificado con clave privada",
   "cert.inStore": "certificados en el almacén",
-  "backup.checkSites": "Comprueba primero las direcciones: una copia puede añadir aplicaciones web para cualquier dirección. Restaura solo copias que hayas hecho tú o en las que confíes."
+  "backup.checkSites": "Comprueba primero las direcciones: una copia puede añadir aplicaciones web para cualquier dirección. Restaura solo copias que hayas hecho tú o en las que confíes.",
+  "about.diag": "Copiar diagnóstico",
+  "about.diagDone": "Copiado. Pégalo en tu informe.",
+  "about.diagHint": "Detalles técnicos de tu sistema (versiones, escritorio, tipo de sesión, herramientas) para incluir en un informe de error. No contiene nombres, direcciones ni carpetas de tu carpeta personal."
 }

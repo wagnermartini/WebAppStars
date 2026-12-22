@@ -107,5 +107,8 @@
   "cert.none": "Nessun certificato trovato",
   "cert.noneForClient": "L'archivio non contiene nessun certificato con chiave privata",
   "cert.inStore": "certificati nell'archivio",
-  "backup.checkSites": "Controlla prima gli indirizzi: un backup può aggiungere app web per qualsiasi indirizzo. Ripristina solo backup creati da te o di cui ti fidi."
+  "backup.checkSites": "Controlla prima gli indirizzi: un backup può aggiungere app web per qualsiasi indirizzo. Ripristina solo backup creati da te o di cui ti fidi.",
+  "about.diag": "Copia diagnostica",
+  "about.diagDone": "Copiato. Incollalo nella tua segnalazione.",
+  "about.diagHint": "Dettagli tecnici del tuo sistema (versioni, desktop, tipo di sessione, strumenti) da allegare a una segnalazione di errore. Non contiene nomi, indirizzi né cartelle della tua home."
 }

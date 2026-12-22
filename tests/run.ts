@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -20,6 +21,7 @@ import * as backup from "../src/main/backup.js";
 import * as setts from "../src/main/settings.js";
 import * as dl from "../src/main/downloads.js";
 import * as lang from "../src/main/lang.js";
+import * as denv from "../src/main/desktopenv.js";
 import * as det from "../src/main/icons-detect.js";
 
 // Isolate all XDG directories (paths are read lazily, so this is safe after the imports).
@@ -244,6 +246,33 @@ const tests: Array<[string, () => void | Promise<void>]> = [
     const hosts = new Set<string>();
     for (const t of text.values()) for (const m of t.matchAll(/https?:\/\/([a-zA-Z0-9.-]+)/g)) hosts.add(m[1]);
     assert.deepEqual([...hosts].sort(), ["adguardteam.github.io", "easylist.to", "github.com", "pgl.yoyo.org", "raw.githubusercontent.com"]);
+  }],
+  ["desktop environments are recognised", () => {
+    const d = (cur: string | undefined, session?: string) => denv.detect({ XDG_CURRENT_DESKTOP: cur, XDG_SESSION_TYPE: session });
+    assert.equal(d("GNOME", "wayland").family, "gnome");
+    assert.equal(d("ubuntu:GNOME", "wayland").family, "gnome");
+    assert.equal(d("KDE", "wayland").family, "kde");
+    assert.equal(d("XFCE", "x11").family, "xfce");
+    assert.equal(d("X-Cinnamon", "x11").family, "cinnamon");
+    assert.equal(d("COSMIC", "wayland").family, "cosmic");
+    assert.equal(d("MATE").family, "mate");
+    assert.equal(d("Budgie:GNOME").family, "budgie");
+    assert.equal(d("sway").family, "other");
+    assert.equal(d(undefined).family, "other");
+    assert.equal(d("KDE", "wayland").session, "wayland");
+    assert.equal(d("XFCE", "x11").session, "x11");
+    assert.equal(d("XFCE").session, "unknown");
+  }],
+  ["desktop shortcuts are trusted the way each desktop expects", () => {
+    const content = "[Desktop Entry]\nName=X\n";
+    const sum = crypto.createHash("sha256").update(content).digest("hex");
+    assert.deepEqual(denv.shortcutTrust("gnome", "/d/x.desktop", content), [["set", "/d/x.desktop", "metadata::trusted", "true"]]);
+    assert.deepEqual(denv.shortcutTrust("cinnamon", "/d/x.desktop", content), [["set", "/d/x.desktop", "metadata::trusted", "true"]]);
+    assert.deepEqual(denv.shortcutTrust("xfce", "/d/x.desktop", content), [["set", "/d/x.desktop", "metadata::xfce-exe-checksum", sum], ["set", "/d/x.desktop", "metadata::trusted", "true"]]);
+    assert.deepEqual(denv.shortcutTrust("kde", "/d/x.desktop", content), []);
+  }],
+  ["diagnostics hide the home folder and the user name", () => {
+    assert.equal(denv.redact("path /home/ana/.config and ana", "/home/ana", "ana"), "path ~/.config and <user>");
   }],
   ["every language file has exactly the same keys as English", () => {
     const load = (l: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), "i18n", l + ".json"), "utf8")) as Record<string, string>;

@@ -206,6 +206,8 @@ $("backupReplace").onclick = () => { if (confirm(t("backup.confirmReplace"))) do
 
 document.querySelectorAll("[data-link]").forEach((b) => { b.onclick = () => wa.aboutOpen(b.dataset.link); });
 
+$("diagCopy").onclick = async () => { await wa.aboutDiagnostics(); $("diagMsg").textContent = t("about.diagDone"); };
+
 async function renderAbout() {
   const a = await wa.aboutGet();
   $("aboutVersion").textContent = "v" + a.version;

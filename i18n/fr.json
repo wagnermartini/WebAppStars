@@ -107,5 +107,8 @@
   "cert.none": "Aucun certificat trouvé",
   "cert.noneForClient": "Le magasin ne contient aucun certificat avec clé privée",
   "cert.inStore": "certificats dans le magasin",
-  "backup.checkSites": "Vérifiez d'abord les adresses : une sauvegarde peut ajouter des applications web pour n'importe quelle adresse. Ne restaurez que des sauvegardes que vous avez faites vous-même ou en lesquelles vous avez confiance."
+  "backup.checkSites": "Vérifiez d'abord les adresses : une sauvegarde peut ajouter des applications web pour n'importe quelle adresse. Ne restaurez que des sauvegardes que vous avez faites vous-même ou en lesquelles vous avez confiance.",
+  "about.diag": "Copier le diagnostic",
+  "about.diagDone": "Copié. Collez-le dans votre rapport.",
+  "about.diagHint": "Détails techniques de votre système (versions, bureau, type de session, outils) à joindre à un rapport de bogue. Il ne contient ni nom, ni adresse, ni dossier de votre répertoire personnel."
 }

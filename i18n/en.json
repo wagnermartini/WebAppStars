@@ -107,5 +107,8 @@
   "cert.none": "No certificates found",
   "cert.noneForClient": "The store has no certificate with a private key",
   "cert.inStore": "certificates in the store",
-  "backup.checkSites": "Check the addresses first: a backup can add web apps for any address. Only restore backups you made yourself or trust."
+  "backup.checkSites": "Check the addresses first: a backup can add web apps for any address. Only restore backups you made yourself or trust.",
+  "about.diag": "Copy diagnostics",
+  "about.diagDone": "Copied. Paste it into your report.",
+  "about.diagHint": "Technical details about your system (versions, desktop, session type, tools) to include in a bug report. It contains no names, addresses or folders from your home."
 }

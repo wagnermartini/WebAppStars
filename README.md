@@ -102,6 +102,7 @@ The translations were produced with AI and have not been reviewed by native spea
 - GNOME shows no tray icons by default, so there is none.
 - Widevine DRM is not included, so protected video services will not play.
 - YouTube video ads are not blocked (see the ad blocking note).
+- Screen sharing through the Wayland system portal has not been tested on a real desktop yet (the X11 path has).
 - Tested on GNOME Wayland only; KDE, XFCE and others are expected to work for the basics but are untested.
 
 ## Contributing
